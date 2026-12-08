@@ -9,7 +9,8 @@ if (-not $TasksOnly) {
   $version = if ($env:BASIC_MEMORY_VERSION) { $env:BASIC_MEMORY_VERSION } else { '0.23.2' }
   # --link-mode copy: sem ele o uv liga os arquivos ao cache por hardlink e os patches alterariam o próprio cache.
   # --reinstall traz o pacote limpo antes de aplicar os patches.
-  uv tool install "basic-memory==$version" --python 3.12 --reinstall --link-mode copy | Out-Null
+  # -c constraints.txt: as mesmas versões de dependências do servidor (patches/pin_deps.py faz o mesmo na imagem).
+  uv tool install "basic-memory==$version" --python 3.12 --reinstall --link-mode copy -c (Join-Path $root 'constraints.txt') | Out-Null
   $py = Join-Path (& uv tool dir) 'basic-memory\Scripts\python.exe'
   & $py -X utf8 (Join-Path $root 'patches\apply.py')
   if ($LASTEXITCODE) { throw 'apply.py falhou: revise os patches para esta versão do Basic Memory' }

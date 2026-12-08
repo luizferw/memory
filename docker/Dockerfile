@@ -8,6 +8,7 @@ ARG MEMORY_REF=main
 USER root
 RUN mkdir -p /home/appuser/.basic-memory /app/data/basic-memory && chown -R appuser /home/appuser/.basic-memory /app/data
 RUN python -c "import io,tarfile,urllib.request; u='https://codeload.github.com/${MEMORY_REPO}/tar.gz/${MEMORY_REF}'; tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(u).read())).extractall('/opt', filter='data')" \
+ && python /opt/memory-*/patches/pin_deps.py /opt/memory-*/constraints.txt \
  && python /opt/memory-*/patches/apply.py && rm -rf /opt/memory-*
 USER appuser
 ENV BASIC_MEMORY_DEFAULT_PROJECT=main BASIC_MEMORY_SYNC_CHANGES=true BASIC_MEMORY_LOG_LEVEL=INFO

@@ -12,6 +12,8 @@ Basic Memory no PC ──────── notas ──┘
 
 - **Mesmo código:** `patches/apply.py` roda na imagem Docker (`docker/Dockerfile`) e na instalação do PC
   (`local/install.ps1`). Tudo que muda entre os lados vem do ambiente (`.env.example`).
+- **Mesmas dependências:** `constraints.txt` fixa a versão de cada pacote. O PC instala com ele; na imagem,
+  `patches/pin_deps.py` ajusta o que veio na imagem oficial para as mesmas versões.
 - **Vetores:** cada lado indexa por conta própria, então o PC pode usar um modelo maior que o servidor.
 - **Sincronização:** `sync/memory-sync.sh` faz commit, junta com o remoto e envia. Conflito na mesma nota guarda a
   versão deste lado como cópia `(conflito ...)` ao lado; nada se perde.
