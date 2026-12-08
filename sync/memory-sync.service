@@ -1,0 +1,18 @@
+# Serviço systemd do servidor: sincroniza as notas com o repositório git a cada MEMORY_SYNC_INTERVAL segundos.
+# Instalação: copie para /etc/systemd/system/, crie /etc/memory-sync.env (ver .env.example) e
+#   systemctl daemon-reload && systemctl enable --now memory-sync
+[Unit]
+Description=Sincroniza as notas do Basic Memory com o repositório git
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Environment=HOME=/root
+EnvironmentFile=/etc/memory-sync.env
+ExecStart=/opt/memory/sync/memory-sync-loop.sh
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
